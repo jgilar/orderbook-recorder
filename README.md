@@ -42,11 +42,11 @@ docker compose up --build -d
 docker compose logs
 ```
 
-The log says `connected to ws.bitstamp.net`. When you want to stop, copy the files out and read them:
+After a few seconds, the log says `connected to ws.bitstamp.net`. When you want to stop, copy the files out and read them:
 
 ```bash
 docker compose stop
-docker compose cp recorder:/data ./capture
+docker compose cp recorder:/data/. ./capture
 zstd -dc capture/*.zst | head
 ```
 
@@ -60,7 +60,7 @@ This records for about three minutes, with one full book per minute, and checks 
 SNAPSHOT_INTERVAL_S=60 docker compose up --build -d
 sleep 200
 docker compose stop
-docker compose cp recorder:/data ./capture
+docker compose cp recorder:/data/. ./capture
 zstd -dc capture/*.zst | python3 tools/check_book.py
 ```
 
@@ -73,6 +73,8 @@ It works with any `wss://` feed that sends text messages and needs no login. Wri
 ```bash
 WS_URL=wss://example.com/path FEED=<name> docker compose up --build -d
 ```
+
+This stops the feed that was being recorded. To record several at once, write `docker compose -p <name>` instead of `docker compose`, in this command and in all the others.
 
 ## Settings
 

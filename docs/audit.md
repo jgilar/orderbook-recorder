@@ -41,7 +41,7 @@ Besides, the script built the program from a folder without a Dockerfile and hid
 
 A test that passes proves little if nobody has seen it fail. So each protection was removed from the program, one at a time, to see whether some test noticed.
 
-This check found what reading the tests had not. The first time, four changes went unnoticed. For example, the new test of the silent server passed without the fix, because it was the server that ended up closing the connection: the same mistake as in the old tests. An independent review, given only the code, found five more protections that no test covered.
+This check found what reading the tests had not. The first time, four changes went unnoticed. For example, the new test of the silent server passed without the fix, because it was the server that ended up closing the connection: the same mistake as in the old tests. A second review, given only the code, found five more protections that no test covered.
 
 The tests were rewritten and completed. Now 40 such changes have been tried, and each one makes some test fail.
 

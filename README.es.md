@@ -42,11 +42,11 @@ docker compose up --build -d
 docker compose logs
 ```
 
-En el registro aparece `connected to ws.bitstamp.net`. Cuando quieras parar, copia los ficheros y léelos:
+Al cabo de unos segundos, en el registro aparece `connected to ws.bitstamp.net`. Cuando quieras parar, copia los ficheros y léelos:
 
 ```bash
 docker compose stop
-docker compose cp recorder:/data ./capture
+docker compose cp recorder:/data/. ./capture
 zstd -dc capture/*.zst | head
 ```
 
@@ -60,7 +60,7 @@ Esto graba unos tres minutos, con un libro completo por minuto, y comprueba que 
 SNAPSHOT_INTERVAL_S=60 docker compose up --build -d
 sleep 200
 docker compose stop
-docker compose cp recorder:/data ./capture
+docker compose cp recorder:/data/. ./capture
 zstd -dc capture/*.zst | python3 tools/check_book.py
 ```
 
@@ -73,6 +73,8 @@ Funciona con cualquier feed `wss://` que envíe mensajes de texto y no pida inic
 ```bash
 WS_URL=wss://example.com/ruta FEED=<nombre> docker compose up --build -d
 ```
+
+Esto detiene el feed que se estuviera grabando. Para grabar varios a la vez, escribe `docker compose -p <nombre>` en lugar de `docker compose`, en este comando y en todos los demás.
 
 ## Ajustes
 
