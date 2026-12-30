@@ -1,0 +1,6 @@
+# Only what the images need: nothing else in the folder can end up inside them.
+*
+!CMakeLists.txt
+!src
+!tests
+!tools

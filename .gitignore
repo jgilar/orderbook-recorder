@@ -1,0 +1,14 @@
+# Recorded data
+capture/
+*.zst
+*.part
+
+# Local settings and keys
+.env
+.env.*
+*.pem
+*.key
+
+# Build output
+build/
+__pycache__/

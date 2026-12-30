@@ -1,0 +1,35 @@
+name: orderbook-recorder
+
+services:
+  recorder:
+    build: .
+    restart: unless-stopped
+    environment:
+      WS_URL: ${WS_URL:-wss://ws.bitstamp.net/}
+      WS_SUBSCRIBE_FILE: /feeds/${FEED:-bitstamp-btceur}.jsonl
+      SNAPSHOT_URL_FILE: /feeds/${FEED:-bitstamp-btceur}.snapshot
+      SNAPSHOT_INTERVAL_S: ${SNAPSHOT_INTERVAL_S:-3600}
+      DATA_TIMEOUT_S: ${DATA_TIMEOUT_S:-300}
+      FILE_PREFIX: ${FEED:-bitstamp-btceur}
+    volumes:
+      - ./feeds:/feeds:ro
+      - capture:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    stop_grace_period: 30s
+
+  tests:
+    profiles: [tests]
+    build:
+      context: .
+      target: tests
+    tmpfs:
+      - /small:size=8m  # the "full disk" of the tests
+    extra_hosts:
+      - "two-addresses.test:127.0.0.1"
+      - "two-addresses.test:127.0.0.2"
+
+volumes:
+  capture:
