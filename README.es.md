@@ -105,6 +105,12 @@ docker compose run --rm --build tests
 
 Usan el programa real contra un servidor local que corta la conexión, deja de responder, responde sin enviar datos, envía mensajes demasiado grandes, no entrega el libro completo o presenta un certificado de otro nombre. También matan el proceso y llenan un disco pequeño.
 
+Un segundo comando comprueba las propias pruebas. Quita las protecciones del programa de una en una, y cada vez tiene que fallar alguna prueba. Tarda alrededor de hora y media, y su resultado está en [docs/mutations.md](docs/mutations.md), que también lista las protecciones que aún no tienen prueba.
+
+```bash
+docker compose run --rm --build tests python3 tests/mutations.py
+```
+
 ## Límites
 
 - Lo que envía el servidor durante una desconexión se pierde. La respuesta a la nueva suscripción queda grabada, así que el corte se ve en el fichero.

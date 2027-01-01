@@ -43,7 +43,9 @@ A test that passes proves little if nobody has seen it fail. So each protection 
 
 This check found what reading the tests had not. The first time, four changes went unnoticed. For example, the new test of the silent server passed without the fix, because it was the server that ended up closing the connection: the same mistake as in the old tests. A second review, given only the code, found five more protections that no test covered.
 
-The tests were rewritten and completed. Now 40 such changes have been tried, and each one makes some test fail.
+The tests were rewritten and completed. The changes are now a script, `tests/mutations.py`, so anyone can repeat the check. Its output is [mutations.md](mutations.md): the changes that make a test fail, and the protections that still have no test.
+
+The first run of the script found one more. The test that kills the process passed without the periodic flush. Its feed was fast, and with a fast feed zstd soon fills a block and writes it on its own. The test now uses a slow feed, and fails without the flush.
 
 ## Design decisions
 

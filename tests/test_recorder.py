@@ -326,8 +326,10 @@ def test_sigterm_saves_what_is_still_in_memory(start, tmp_path):
 
 
 def test_sigkill_loses_at_most_one_flush_interval(start, tmp_path):
+    # A slow feed on purpose. With a fast one zstd soon fills a block (128 KB) and writes
+    # it on its own, so the test would pass without the periodic flush.
     async def script(feed, ws):
-        await feed.send(ws, 100_000, pause=0.001)
+        await feed.send(ws, 10_000, pause=0.01)
 
     _, recorder = start(script)
     time.sleep(3.5)
