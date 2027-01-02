@@ -1,6 +1,6 @@
 # orderbook-recorder
 
-[English](README.md)
+[English](README.md) · [![tests](https://github.com/jgilar/orderbook-recorder/actions/workflows/tests.yml/badge.svg)](https://github.com/jgilar/orderbook-recorder/actions/workflows/tests.yml)
 
 Graba en disco un feed WebSocket, mensaje a mensaje, en un fichero comprimido por día. Se hizo para datos de mercado L3, es decir, cada orden que entra o sale del libro de órdenes de un exchange. El ejemplo incluido graba BTC/EUR de Bitstamp.
 
